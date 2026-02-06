@@ -1,0 +1,31 @@
+# STEP 1: Import libraries
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+
+# STEP 2: Create dataset
+data = {
+    'Hours_Studied': [1, 2, 3, 4, 5, 6, 7, 8],
+    'Marks':        [35, 40, 45, 50, 55, 60, 65, 70]
+}
+
+df = pd.DataFrame(data)
+
+# STEP 3: Features and target
+X = df[['Hours_Studied']]
+y = df['Marks']
+
+# STEP 4: Train-test split
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
+)
+
+# STEP 5: Create and train model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# STEP 6: Predict marks for a new student
+new_student = pd.DataFrame([[6]], columns=['Hours_Studied'])
+prediction = model.predict(new_student)
+
+print("Predicted Marks for 6 hours study:", prediction[0])

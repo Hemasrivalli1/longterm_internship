@@ -1,0 +1,14 @@
+opencv-python
+numpy
+matplotlib
+tensorflow
+keras
+
+
+#haarcascade  .xml  is a machine learning based object detection
+#by opencv
+
+#it works by using haar - like features (edges, lines,
+#trained with +ve and -ve images
+#uses cascade
+#works on cpl

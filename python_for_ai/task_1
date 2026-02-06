@@ -1,0 +1,47 @@
+# Parent Class
+class Person:
+    def __init__(self, name, age):
+        self.name = name        # public variable
+        self.age = age
+
+    def role(self):
+        print("I am a person")
+
+    def display(self):
+        print("Name:", self.name)
+        print("Age:", self.age)
+
+
+# Child Class (Inheritance)
+class Student(Person):
+    def __init__(self, name, age, roll_no, marks):
+        super().__init__(name, age)   # calling parent constructor
+        self.roll_no = roll_no
+        self.__marks = marks          # private variable (Encapsulation)
+
+    # Polymorphism (method overriding)
+    def role(self):
+        print("I am a student")
+
+    # Encapsulation: getter method
+    def get_marks(self):
+        return self.__marks
+
+    def display(self):
+        super().display()
+        print("Roll No:", self.roll_no)
+        print("Marks:", self.__marks)
+
+
+# Object creation
+p = Person("Ravi", 40)
+s = Student("Hema", 20, 101, 88)
+
+print("---- Person Details ----")
+p.role()
+p.display()
+
+print("\n---- Student Details ----")
+s.role()
+s.display()
+print("Accessing marks using getter:", s.get_marks())

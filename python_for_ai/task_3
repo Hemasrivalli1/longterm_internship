@@ -1,0 +1,30 @@
+# Normal function
+def grade(marks):
+    if marks >= 90:
+        return "A Grade"
+    elif marks >= 75:
+        return "B Grade"
+    elif marks >= 50:
+        return "C Grade"
+    else:
+        return "Fail"
+
+
+# Class using OOPS
+class Student:
+    def __init__(self, name, roll_no, marks):
+        self.name = name
+        self.roll_no = roll_no
+        self.marks = marks
+
+    # Function inside class (method)
+    def display(self):
+        print("Name:", self.name)
+        print("Roll No:", self.roll_no)
+        print("Marks:", self.marks)
+        print("Grade:", grade(self.marks))  # calling normal function
+
+
+# Object creation
+s1 = Student("Hema", 101, 82)
+s1.display()

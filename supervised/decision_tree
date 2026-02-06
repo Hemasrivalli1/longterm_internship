@@ -1,0 +1,36 @@
+import pandas as pd
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+# Dataset
+data = {
+    'Age': [22, 25, 47, 52, 46, 56, 55, 60],
+    'Salary': [20000, 25000, 50000, 52000, 48000, 58000, 55000, 60000],
+    'Buy': [0, 0, 1, 1, 1, 1, 1, 1]
+}
+
+df = pd.DataFrame(data)
+
+# Features and target
+X = df[['Age', 'Salary']]
+y = df['Buy']
+
+# Train-test split
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42
+)
+
+# Model
+model = DecisionTreeClassifier(criterion='gini')
+model.fit(X_train, y_train)
+
+# Prediction & accuracy
+y_pred = model.predict(X_test)
+print("Accuracy:", accuracy_score(y_test, y_pred))
+
+# New prediction
+new_person = pd.DataFrame([[30, 30000]], columns=['Age', 'Salary'])
+prediction = model.predict(new_person)
+
+print("Will buy product?", "Yes" if prediction[0] == 1 else "No")
